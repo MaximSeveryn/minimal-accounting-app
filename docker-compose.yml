@@ -1,0 +1,11 @@
+version: "3.9"
+
+services:
+  accounting-app:
+    build: .
+    container_name: accounting-app
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data   # Persist the SQLite database
+    restart: unless-stopped
